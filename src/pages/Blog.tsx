@@ -5,14 +5,12 @@ import { Card } from '@/components/ui/Card'
 import { formatDate } from '@/utils/format'
 
 export const Blog = () => {
-  // Mock blog posts
   const posts = [
     {
       id: '1',
       title: 'The Future of Enterprise Collaboration',
       slug: 'future-of-enterprise-collaboration',
-      excerpt:
-        'Exploring how modern collaboration tools are transforming the way businesses work together.',
+      excerpt: 'Exploring how modern collaboration tools are transforming the way businesses work together.',
       author: 'Sarah Johnson',
       publishedAt: '2024-01-15',
       tags: ['Collaboration', 'Enterprise', 'Technology'],
@@ -23,8 +21,7 @@ export const Blog = () => {
       id: '2',
       title: '5 Ways to Improve Your Vendor Relationships',
       slug: 'improve-vendor-relationships',
-      excerpt:
-        'Best practices for building and maintaining strong partnerships with your vendors.',
+      excerpt: 'Best practices for building and maintaining strong partnerships with your vendors.',
       author: 'Michael Chen',
       publishedAt: '2024-01-10',
       tags: ['Vendors', 'Partnerships', 'Business'],
@@ -35,8 +32,7 @@ export const Blog = () => {
       id: '3',
       title: 'Digital Transformation: A Complete Guide',
       slug: 'digital-transformation-guide',
-      excerpt:
-        'A comprehensive guide to navigating digital transformation in your organization.',
+      excerpt: 'A comprehensive guide to navigating digital transformation in your organization.',
       author: 'Emily Rodriguez',
       publishedAt: '2024-01-05',
       tags: ['Digital Transformation', 'Strategy', 'Innovation'],
@@ -47,8 +43,7 @@ export const Blog = () => {
       id: '4',
       title: 'Security Best Practices for B2B Platforms',
       slug: 'security-best-practices-b2b',
-      excerpt:
-        'Essential security measures every B2B platform should implement to protect data.',
+      excerpt: 'Essential security measures every B2B platform should implement to protect data.',
       author: 'David Kim',
       publishedAt: '2023-12-28',
       tags: ['Security', 'B2B', 'Compliance'],
@@ -59,8 +54,7 @@ export const Blog = () => {
       id: '5',
       title: 'Building Scalable Business Solutions',
       slug: 'building-scalable-solutions',
-      excerpt:
-        'Key principles for designing solutions that grow with your business.',
+      excerpt: 'Key principles for designing solutions that grow with your business.',
       author: 'Lisa Anderson',
       publishedAt: '2023-12-20',
       tags: ['Architecture', 'Scalability', 'Development'],
@@ -71,8 +65,7 @@ export const Blog = () => {
       id: '6',
       title: 'The Power of Data-Driven Decision Making',
       slug: 'data-driven-decision-making',
-      excerpt:
-        'How analytics and data insights can transform your business strategy.',
+      excerpt: 'How analytics and data insights can transform your business strategy.',
       author: 'James Wilson',
       publishedAt: '2023-12-15',
       tags: ['Analytics', 'Data', 'Strategy'],
@@ -83,96 +76,83 @@ export const Blog = () => {
 
   return (
     <div className="relative min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden">
+      {/* Hero */}
+      <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(20,184,166,0.1),transparent_70%)]" />
-        
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-primary-500/8 rounded-full blur-[120px]" />
+
         <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-3xl mx-auto text-center"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass border border-primary-500/30 mb-8"
-            >
-              <BookOpen className="w-4 h-4 text-primary-400" />
-              <span className="text-sm text-primary-400 font-medium">Blog & Insights</span>
-            </motion.div>
-            
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              <span className="text-gradient">Blog</span>
+            <p className="text-sm font-semibold text-primary-400 uppercase tracking-wider mb-4">Blog</p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
+              <span className="text-white">Insights & </span>
+              <span className="text-gradient">ideas</span>
             </h1>
-            <p className="text-xl text-dark-300 max-w-2xl mx-auto leading-relaxed">
-              Insights, tips, and updates from the FirmBridge team.
+            <p className="text-lg text-dark-400 max-w-xl mx-auto leading-relaxed">
+              Insights, guides, and updates from the TechOrbitHub team.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Blog Posts Grid */}
+      {/* Blog Grid */}
       <section className="py-20">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {posts.map((post, index) => (
               <motion.div
                 key={post.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.08 }}
               >
-                <Card hover glow gradient bordered className="h-full flex flex-col group">
-                  <div className="mb-4">
-                    <div className="w-full h-48 rounded-xl mb-4 overflow-hidden relative">
-                      <img 
-                        src={post.image} 
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark-900/80 via-transparent to-transparent" />
-                    </div>
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 bg-primary-500/20 text-primary-400 text-xs font-medium rounded-full border border-primary-500/30"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                <Card hover bordered className="h-full flex flex-col group">
+                  <div className="w-full h-44 rounded-xl mb-4 overflow-hidden relative">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-dark-950/60 to-transparent" />
                   </div>
-                  <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-primary-400 transition-colors">
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {post.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 bg-primary-500/10 text-primary-400 text-[11px] font-medium rounded-md border border-primary-500/20"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2 group-hover:text-primary-400 transition-colors leading-snug">
                     {post.title}
                   </h3>
-                  <p className="text-dark-400 mb-6 flex-grow leading-relaxed">{post.excerpt}</p>
-                  <div className="flex items-center justify-between pt-4 border-t border-dark-800/50">
-                    <div className="flex items-center space-x-4 text-sm text-dark-400">
+                  <p className="text-dark-400 text-sm mb-5 flex-grow leading-relaxed">{post.excerpt}</p>
+                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+                    <div className="flex items-center space-x-3 text-xs text-dark-400">
                       <div className="flex items-center">
-                        <User className="w-4 h-4 mr-1.5" />
+                        <User className="w-3 h-3 mr-1" />
                         {post.author}
                       </div>
                       <div className="flex items-center">
-                        <Calendar className="w-4 h-4 mr-1.5" />
+                        <Calendar className="w-3 h-3 mr-1" />
                         {formatDate(post.publishedAt)}
                       </div>
                     </div>
                     <Link
                       to={`/blog/${post.slug}`}
-                      className="text-primary-400 hover:text-primary-300 font-medium flex items-center group-hover:translate-x-1 transition-transform"
+                      className="text-primary-400 hover:text-primary-300 text-xs font-medium flex items-center"
                     >
-                      Read More
-                      <ArrowRight className="w-4 h-4 ml-1" />
+                      Read
+                      <ArrowRight className="w-3 h-3 ml-1" />
                     </Link>
-                  </div>
-                  <div className="mt-3 text-xs text-dark-500">
-                    {post.readTime}
                   </div>
                 </Card>
               </motion.div>
@@ -181,30 +161,28 @@ export const Blog = () => {
         </div>
       </section>
 
-      {/* Newsletter CTA */}
-      <section className="py-20 bg-gradient-to-b from-transparent via-dark-900/50 to-transparent">
+      {/* Newsletter */}
+      <section className="section-padding">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto"
+            className="max-w-2xl mx-auto"
           >
-            <Card gradient bordered glow className="p-12 text-center">
-              <BookOpen className="w-12 h-12 text-primary-400 mx-auto mb-4" />
-              <h2 className="text-3xl font-bold text-white mb-4">
-                Stay Updated
-              </h2>
-              <p className="text-lg text-dark-300 mb-8">
-                Subscribe to our newsletter to get the latest insights and updates delivered to your inbox.
+            <Card gradient bordered className="p-10 text-center">
+              <BookOpen className="w-8 h-8 text-primary-400 mx-auto mb-4" />
+              <h2 className="text-2xl font-bold text-white mb-2">Stay updated</h2>
+              <p className="text-dark-400 text-sm mb-6">
+                Subscribe to get the latest insights delivered to your inbox.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+              <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 glass border border-dark-800/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 text-white placeholder:text-dark-500"
+                  className="flex-1 px-4 py-2.5 bg-white/[0.04] border border-white/[0.08] rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/30 text-white placeholder:text-dark-500 text-sm"
                 />
-                <button className="px-6 py-3 bg-gradient-primary text-white rounded-xl hover:shadow-glow transition-all font-medium">
+                <button className="px-5 py-2.5 bg-gradient-primary text-white rounded-xl hover:shadow-glow transition-all text-sm font-medium">
                   Subscribe
                 </button>
               </div>

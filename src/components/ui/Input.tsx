@@ -12,27 +12,25 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-dark-300 mb-2">
+          <label className="block text-sm font-medium text-dark-300 mb-1.5">
             {label}
           </label>
         )}
         <div className="relative">
           {icon && (
-            <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-dark-500">
+            <div className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-dark-500">
               {icon}
             </div>
           )}
           <input
             ref={ref}
-            className={`w-full ${icon ? 'pl-12' : 'px-4'} py-3 pr-4 glass border ${
-              error ? 'border-red-500/50' : 'border-dark-800/50'
-            } rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 text-white placeholder:text-dark-500 transition-all duration-300 ${
-              error ? 'focus:ring-red-500/50' : ''
-            } ${className}`}
+            className={`w-full ${icon ? 'pl-10' : 'px-3.5'} py-2.5 pr-3.5 bg-white/[0.04] border ${
+              error ? 'border-red-500/50' : 'border-white/[0.08]'
+            } rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500/30 text-white placeholder:text-dark-500 text-sm transition-all duration-200 ${className}`}
             {...props}
           />
         </div>
-        {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+        {error && <p className="mt-1.5 text-xs text-red-400">{error}</p>}
       </div>
     )
   }

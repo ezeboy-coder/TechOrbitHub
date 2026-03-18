@@ -1,4 +1,3 @@
-// Navigation links
 export const NAV_LINKS = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
@@ -14,7 +13,6 @@ export const NAV_LINKS = [
   { label: 'Contact', path: '/contact' },
 ] as const
 
-// Footer links
 export const FOOTER_LINKS = {
   company: [
     { label: 'About Us', path: '/about' },
@@ -41,11 +39,9 @@ export const FOOTER_LINKS = {
   ],
 } as const
 
-// Social links
 export const SOCIAL_LINKS = {
-  twitter: 'https://twitter.com/firmbridge',
-  linkedin: 'https://linkedin.com/company/firmbridge',
-  facebook: 'https://facebook.com/firmbridge',
-  github: 'https://github.com/firmbridge',
+  twitter: 'https://twitter.com/techorbithub',
+  linkedin: 'https://linkedin.com/company/techorbithub',
+  facebook: 'https://facebook.com/techorbithub',
+  github: 'https://github.com/techorbithub',
 } as const
-

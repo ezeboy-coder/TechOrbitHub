@@ -22,19 +22,22 @@ export const Accordion = ({ items, className = '' }: AccordionProps) => {
   }
 
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div className={`space-y-2 ${className}`}>
       {items.map((item) => (
-        <div key={item.id} className="glass border border-dark-800/50 rounded-xl overflow-hidden">
+        <div
+          key={item.id}
+          className="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden"
+        >
           <button
             onClick={() => toggle(item.id)}
-            className="w-full px-6 py-5 flex items-center justify-between text-left glass hover:bg-dark-800/30 transition-all duration-300 group"
+            className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-white/[0.02] transition-colors duration-200 group"
           >
-            <span className="font-semibold text-white group-hover:text-primary-400 transition-colors">
+            <span className="font-medium text-white text-[15px] group-hover:text-primary-400 transition-colors pr-4">
               {item.question}
             </span>
             <ChevronDown
-              className={`w-5 h-5 text-dark-400 transition-all duration-300 ${
-                openId === item.id ? 'rotate-180 text-primary-400' : 'group-hover:text-primary-400'
+              className={`w-4 h-4 text-dark-500 transition-transform duration-200 flex-shrink-0 ${
+                openId === item.id ? 'rotate-180 text-primary-400' : ''
               }`}
             />
           </button>
@@ -44,11 +47,11 @@ export const Accordion = ({ items, className = '' }: AccordionProps) => {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.2 }}
                 className="overflow-hidden"
               >
-                <div className="px-6 py-5 bg-dark-900/50 text-dark-300 border-t border-dark-800/50">
-                  {typeof item.answer === 'string' ? <p className="leading-relaxed">{item.answer}</p> : item.answer}
+                <div className="px-5 pb-4 text-dark-400 text-sm leading-relaxed">
+                  {typeof item.answer === 'string' ? <p>{item.answer}</p> : item.answer}
                 </div>
               </motion.div>
             )}

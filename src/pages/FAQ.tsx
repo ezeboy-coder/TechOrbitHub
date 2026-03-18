@@ -1,123 +1,82 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { Accordion } from '@/components/ui/Accordion'
+import { Card } from '@/components/ui/Card'
+import { Button } from '@/components/ui/Button'
 
 export const FAQ = () => {
   const faqItems = [
-    {
-      id: '1',
-      question: 'What is FirmBridge?',
-      answer:
-        'FirmBridge is a B2B platform that connects businesses, vendors, and partners. We provide tools and services to help companies find the right partners, manage relationships, and grow their business.',
-    },
-    {
-      id: '2',
-      question: 'How do I get started?',
-      answer:
-        'Getting started is easy! Simply create an account, complete your business profile, and start exploring our marketplace. You can browse vendors, connect with partners, and access our suite of business tools.',
-    },
-    {
-      id: '3',
-      question: 'What industries do you serve?',
-      answer:
-        'We serve businesses across various industries including retail, healthcare, manufacturing, professional services, education, and more. Our platform is designed to be flexible and adaptable to different business needs.',
-    },
-    {
-      id: '4',
-      question: 'Is there a free trial?',
-      answer:
-        'Yes! All our plans include a 14-day free trial. You can explore all features without providing a credit card. After the trial period, you can choose a plan that fits your needs.',
-    },
-    {
-      id: '5',
-      question: 'How secure is my data?',
-      answer:
-        'Security is our top priority. We use enterprise-grade encryption, regular security audits, and comply with industry standards including SOC 2, GDPR, and HIPAA where applicable. Your data is protected and secure.',
-    },
-    {
-      id: '6',
-      question: 'Can I integrate FirmBridge with my existing tools?',
-      answer:
-        'Yes! FirmBridge offers API access and integrations with popular business tools including CRM systems, project management platforms, and accounting software. Check our documentation for a full list of available integrations.',
-    },
-    {
-      id: '7',
-      question: 'What kind of support do you offer?',
-      answer:
-        'We offer multiple support channels including email support, live chat, and phone support (depending on your plan). Enterprise customers also get dedicated account managers and priority support.',
-    },
-    {
-      id: '8',
-      question: 'Can I cancel my subscription anytime?',
-      answer:
-        'Yes, you can cancel your subscription at any time. There are no long-term contracts or cancellation fees. Your access will continue until the end of your current billing period.',
-    },
-    {
-      id: '9',
-      question: 'Do you offer custom solutions?',
-      answer:
-        'Yes! We offer custom solutions for enterprise customers with specific requirements. Contact our sales team to discuss your needs and we can create a tailored solution for your business.',
-    },
-    {
-      id: '10',
-      question: 'How do I become a vendor or partner?',
-      answer:
-        'We welcome new vendors and partners! You can apply through our partner program page. Our team will review your application and get back to you within a few business days.',
-    },
+    { id: '1', question: 'What is TechOrbitHub?', answer: 'TechOrbitHub is a full-service technology company that builds custom software, AI solutions, cloud infrastructure, and digital platforms for businesses worldwide. We help companies innovate, scale, and transform.' },
+    { id: '2', question: 'How do I get started?', answer: 'Simply reach out through our contact page or sign up for a free account. We\'ll schedule a discovery call to understand your needs and propose a tailored solution.' },
+    { id: '3', question: 'What industries do you serve?', answer: 'We serve businesses across financial services, healthcare, retail, education, manufacturing, logistics, and more. Our solutions are designed to be adaptable to any industry.' },
+    { id: '4', question: 'Is there a free trial?', answer: 'Yes! All our plans include a 14-day free trial. You can explore all features without a credit card. After the trial, choose the plan that fits your needs.' },
+    { id: '5', question: 'How secure is my data?', answer: 'Security is foundational to everything we build. We use enterprise-grade encryption, conduct regular security audits, and comply with SOC 2, GDPR, and HIPAA standards where applicable.' },
+    { id: '6', question: 'Can I integrate TechOrbitHub with existing tools?', answer: 'Absolutely. We offer API access and pre-built integrations with 200+ popular business tools including CRMs, project management platforms, and accounting software.' },
+    { id: '7', question: 'What support options are available?', answer: 'We offer email, live chat, and phone support depending on your plan. Enterprise clients get dedicated account managers and 24/7 priority support.' },
+    { id: '8', question: 'Can I cancel my subscription anytime?', answer: 'Yes, you can cancel at any time with no long-term contracts or cancellation fees. Access continues until the end of your current billing period.' },
+    { id: '9', question: 'Do you offer custom solutions?', answer: 'Yes! Custom solutions are our specialty. Contact our team and we\'ll design a tailored solution that fits your exact business requirements and budget.' },
+    { id: '10', question: 'How do I become a partner?', answer: 'We welcome new partners! Apply through our partners page and our team will review your application within a few business days.' },
   ]
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary-600 to-primary-800 text-white py-20">
-        <div className="container-custom">
+    <div className="relative min-h-screen">
+      {/* Hero */}
+      <section className="relative py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-hero" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary-500/8 rounded-full blur-[120px]" />
+
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              Frequently Asked Questions
+            <p className="text-sm font-semibold text-primary-400 uppercase tracking-wider mb-4">FAQ</p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
+              <span className="text-white">Frequently asked </span>
+              <span className="text-gradient">questions</span>
             </h1>
-            <p className="text-xl text-primary-100">
-              Find answers to common questions about FirmBridge.
+            <p className="text-lg text-dark-400 max-w-xl mx-auto leading-relaxed">
+              Everything you need to know about TechOrbitHub.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* FAQ Section */}
+      {/* FAQ */}
       <section className="py-20">
         <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-3xl mx-auto">
             <Accordion items={faqItems} />
           </div>
         </div>
       </section>
 
-      {/* Still Have Questions CTA */}
-      <section className="py-20 bg-slate-50">
+      {/* CTA */}
+      <section className="section-padding">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
+            className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">
-              Still Have Questions?
-            </h2>
-            <p className="text-lg text-slate-600 mb-8">
-              Can't find what you're looking for? Our support team is here to help.
-            </p>
-            <a href="/contact">
-              <button className="px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium">
-                Contact Support
-              </button>
-            </a>
+            <Card gradient bordered className="p-10">
+              <h2 className="text-2xl font-bold text-white mb-3">Still have questions?</h2>
+              <p className="text-dark-400 text-sm mb-6">
+                Our support team is ready to help you with anything you need.
+              </p>
+              <Link to="/contact">
+                <Button variant="gradient" className="group">
+                  Contact Support
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            </Card>
           </motion.div>
         </div>
       </section>
     </div>
   )
 }
-

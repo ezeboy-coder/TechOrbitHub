@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.firmbridge.org'
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://api.techorbithub.com'
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
@@ -9,7 +9,6 @@ export const api = axios.create({
   },
 })
 
-// Request interceptor for auth token
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('auth-storage')
@@ -19,7 +18,7 @@ api.interceptors.request.use(
         if (parsed.state?.token) {
           config.headers.Authorization = `Bearer ${parsed.state.token}`
         }
-      } catch (e) {
+      } catch {
         // Ignore parsing errors
       }
     }
@@ -30,12 +29,10 @@ api.interceptors.request.use(
   }
 )
 
-// Response interceptor for error handling
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
-      // Handle unauthorized access
       localStorage.removeItem('auth-storage')
       window.location.href = '/login'
     }
@@ -43,7 +40,6 @@ api.interceptors.response.use(
   }
 )
 
-// API endpoints
 export const endpoints = {
   auth: {
     login: '/auth/login',
@@ -64,4 +60,3 @@ export const endpoints = {
     detail: (slug: string) => `/case-studies/${slug}`,
   },
 } as const
-

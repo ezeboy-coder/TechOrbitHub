@@ -5,22 +5,24 @@ import { Button } from '@/components/ui/Button'
 
 export const NotFound = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+    <div className="min-h-screen flex items-center justify-center relative overflow-hidden px-4">
+      <div className="absolute inset-0 bg-gradient-hero" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary-500/8 rounded-full blur-[128px]" />
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-md w-full text-center"
+        className="max-w-md w-full text-center relative z-10"
       >
-        <h1 className="text-9xl font-bold text-primary-600 mb-4">404</h1>
-        <h2 className="text-3xl font-bold text-slate-900 mb-4">Page Not Found</h2>
-        <p className="text-lg text-slate-600 mb-8">
-          Sorry, we couldn't find the page you're looking for. The page might have been moved or
-          doesn't exist.
+        <h1 className="text-8xl font-extrabold text-gradient-static mb-4">404</h1>
+        <h2 className="text-2xl font-bold text-white mb-3">Page not found</h2>
+        <p className="text-dark-400 mb-8">
+          The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link to="/">
-            <Button variant="primary" size="lg">
-              <Home className="w-5 h-5 mr-2" />
+            <Button variant="gradient" size="lg">
+              <Home className="w-4 h-4 mr-2" />
               Go Home
             </Button>
           </Link>
@@ -29,7 +31,7 @@ export const NotFound = () => {
             size="lg"
             onClick={() => window.history.back()}
           >
-            <ArrowLeft className="w-5 h-5 mr-2" />
+            <ArrowLeft className="w-4 h-4 mr-2" />
             Go Back
           </Button>
         </div>
@@ -37,4 +39,3 @@ export const NotFound = () => {
     </div>
   )
 }
-

@@ -1,88 +1,110 @@
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Code, Cloud, Shield, BarChart, Users, Zap, Sparkles } from 'lucide-react'
+import {
+  Code, Cloud, Shield, BarChart3, Users, Zap,
+  Brain, Smartphone, Palette, GitBranch, Boxes, Wifi,
+  ArrowRight
+} from 'lucide-react'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 
 export const Services = () => {
   const services = [
     {
-      icon: <Code className="w-8 h-8" />,
-      title: 'Custom Development',
-      description:
-        'Tailored software solutions built to meet your specific business requirements.',
-      features: ['Web Applications', 'Mobile Apps', 'API Development', 'System Integration'],
-      gradient: 'from-primary-500/20 to-primary-600/10',
+      icon: <Code className="w-6 h-6" />,
+      title: 'Custom Software Development',
+      description: 'Full-stack engineering for web applications, APIs, microservices, and enterprise platforms.',
+      features: ['React, Next.js, Node.js', 'RESTful & GraphQL APIs', 'Database Architecture', 'System Integration'],
     },
     {
-      icon: <Cloud className="w-8 h-8" />,
-      title: 'Cloud Solutions',
-      description:
-        'Scalable cloud infrastructure and migration services for modern businesses.',
-      features: ['Cloud Migration', 'Infrastructure Setup', 'DevOps', 'Monitoring'],
-      gradient: 'from-accent-500/20 to-accent-600/10',
+      icon: <Brain className="w-6 h-6" />,
+      title: 'AI & Machine Learning',
+      description: 'Intelligent solutions powered by cutting-edge AI — from NLP to computer vision and predictive models.',
+      features: ['Large Language Models', 'Computer Vision', 'Predictive Analytics', 'AI-Powered Automation'],
     },
     {
-      icon: <Shield className="w-8 h-8" />,
-      title: 'Security & Compliance',
-      description:
-        'Enterprise-grade security solutions to protect your business and data.',
-      features: ['Security Audits', 'Compliance', 'Data Protection', 'Risk Assessment'],
-      gradient: 'from-primary-500/20 to-accent-500/20',
+      icon: <Cloud className="w-6 h-6" />,
+      title: 'Cloud Solutions & DevOps',
+      description: 'Design, migrate, and manage cloud infrastructure on AWS, Azure, and GCP with CI/CD automation.',
+      features: ['Cloud Migration', 'Kubernetes & Docker', 'CI/CD Pipelines', 'Infrastructure as Code'],
     },
     {
-      icon: <BarChart className="w-8 h-8" />,
-      title: 'Business Intelligence',
-      description:
-        'Data analytics and insights to drive informed business decisions.',
-      features: ['Data Analytics', 'Reporting', 'Dashboards', 'Predictive Analytics'],
-      gradient: 'from-accent-500/20 to-primary-500/20',
+      icon: <Smartphone className="w-6 h-6" />,
+      title: 'Mobile App Development',
+      description: 'Native and cross-platform mobile apps with stunning UIs and seamless performance.',
+      features: ['React Native & Flutter', 'iOS & Android Native', 'App Store Optimization', 'Push Notifications'],
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      title: 'Consulting Services',
-      description:
-        'Expert guidance to help you navigate complex business challenges.',
-      features: ['Strategy Consulting', 'Process Optimization', 'Training', 'Support'],
-      gradient: 'from-primary-500/20 to-primary-600/10',
+      icon: <Shield className="w-6 h-6" />,
+      title: 'Cybersecurity',
+      description: 'Protect your business with comprehensive security audits, penetration testing, and compliance.',
+      features: ['Security Audits', 'Penetration Testing', 'SOC 2 & GDPR', 'Zero-Trust Architecture'],
     },
     {
-      icon: <Zap className="w-8 h-8" />,
+      icon: <BarChart3 className="w-6 h-6" />,
+      title: 'Data Engineering & Analytics',
+      description: 'Build data pipelines, warehouses, and real-time dashboards for data-driven decision making.',
+      features: ['ETL Pipelines', 'Data Warehousing', 'Real-Time Dashboards', 'Business Intelligence'],
+    },
+    {
+      icon: <Palette className="w-6 h-6" />,
+      title: 'UI/UX Design',
+      description: 'Human-centered design that delights users and drives engagement and conversion.',
+      features: ['User Research', 'Wireframing & Prototyping', 'Design Systems', 'Usability Testing'],
+    },
+    {
+      icon: <Boxes className="w-6 h-6" />,
+      title: 'Blockchain & Web3',
+      description: 'Decentralized applications, smart contracts, and tokenization solutions for the new web.',
+      features: ['Smart Contracts', 'DeFi Protocols', 'NFT Platforms', 'Token Engineering'],
+    },
+    {
+      icon: <Wifi className="w-6 h-6" />,
+      title: 'IoT Solutions',
+      description: 'Connect devices, collect data, and automate processes with industrial IoT platforms.',
+      features: ['Sensor Integration', 'Edge Computing', 'IoT Dashboards', 'Predictive Maintenance'],
+    },
+    {
+      icon: <GitBranch className="w-6 h-6" />,
+      title: 'DevOps & Automation',
+      description: 'Streamline your development lifecycle with automated testing, deployment, and monitoring.',
+      features: ['CI/CD Automation', 'Monitoring & Alerting', 'Release Management', 'Infrastructure Scaling'],
+    },
+    {
+      icon: <Users className="w-6 h-6" />,
+      title: 'Technology Consulting',
+      description: 'Strategic guidance from seasoned experts to align technology investments with business goals.',
+      features: ['Tech Strategy', 'Architecture Review', 'Vendor Selection', 'Team Augmentation'],
+    },
+    {
+      icon: <Zap className="w-6 h-6" />,
       title: 'Digital Transformation',
-      description:
-        'Transform your business with modern technology and digital solutions.',
-      features: ['Digital Strategy', 'Automation', 'Workflow Optimization', 'Innovation'],
-      gradient: 'from-accent-500/20 to-accent-600/10',
+      description: 'End-to-end transformation of legacy systems, processes, and workflows for the digital age.',
+      features: ['Legacy Modernization', 'Process Automation', 'Change Management', 'Innovation Workshops'],
     },
   ]
 
   return (
     <div className="relative min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-32 overflow-hidden">
+      {/* Hero */}
+      <section className="relative py-28 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(20,184,166,0.1),transparent_70%)]" />
-        
+        <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-accent-500/8 rounded-full blur-[120px]" />
+
         <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-3xl mx-auto text-center"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass border border-primary-500/30 mb-8"
-            >
-              <Sparkles className="w-4 h-4 text-primary-400" />
-              <span className="text-sm text-primary-400 font-medium">Our Services</span>
-            </motion.div>
-            
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              <span className="text-gradient">Services</span>
+            <p className="text-sm font-semibold text-primary-400 uppercase tracking-wider mb-4">What We Do</p>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 tracking-tight">
+              <span className="text-white">Services built for </span>
+              <span className="text-gradient">the future</span>
             </h1>
-            <p className="text-xl text-dark-300 max-w-2xl mx-auto leading-relaxed">
-              Comprehensive solutions designed to help your business thrive in the digital age.
+            <p className="text-lg text-dark-400 max-w-xl mx-auto leading-relaxed">
+              From AI and cloud to blockchain and IoT — we deliver comprehensive technology
+              services that help your business lead, not follow.
             </p>
           </motion.div>
         </div>
@@ -91,27 +113,27 @@ export const Services = () => {
       {/* Services Grid */}
       <section className="py-20">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {services.map((service, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.05 }}
               >
-                <Card hover glow gradient bordered className="h-full">
-                  <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${service.gradient} flex items-center justify-center mb-6 text-primary-400`}>
+                <Card hover bordered className="h-full group">
+                  <div className="w-11 h-11 rounded-xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center mb-5 text-primary-400 group-hover:bg-primary-500/20 transition-colors">
                     {service.icon}
                   </div>
-                  <h3 className="text-2xl font-semibold text-white mb-3">
+                  <h3 className="text-lg font-semibold text-white mb-2">
                     {service.title}
                   </h3>
-                  <p className="text-dark-400 mb-6">{service.description}</p>
+                  <p className="text-dark-400 text-[15px] mb-5 leading-relaxed">{service.description}</p>
                   <ul className="space-y-2">
                     {service.features.map((feature, idx) => (
                       <li key={idx} className="flex items-center text-sm text-dark-300">
-                        <span className="w-1.5 h-1.5 bg-gradient-primary rounded-full mr-3" />
+                        <span className="w-1 h-1 bg-primary-400 rounded-full mr-2.5 flex-shrink-0" />
                         {feature}
                       </li>
                     ))}
@@ -123,27 +145,28 @@ export const Services = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-b from-transparent via-dark-900/50 to-transparent">
+      {/* CTA */}
+      <section className="section-padding">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
+            className="max-w-3xl mx-auto"
           >
-            <Card gradient glow className="p-12">
-              <h2 className="text-3xl font-bold text-white mb-4">
-                Ready to Get Started?
+            <Card gradient bordered className="p-10 md:p-14 text-center">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+                Need a custom solution?
               </h2>
-              <p className="text-lg text-dark-300 mb-8">
-                Contact us today to learn how our services can help transform your business.
+              <p className="text-dark-400 mb-8 max-w-md mx-auto">
+                Let&apos;s discuss how our services can accelerate your business goals.
               </p>
-              <a href="/contact">
-                <Button variant="gradient" size="lg">
-                  Contact Us
+              <Link to="/contact">
+                <Button variant="gradient" size="lg" className="group">
+                  Talk to an Expert
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </a>
+              </Link>
             </Card>
           </motion.div>
         </div>
